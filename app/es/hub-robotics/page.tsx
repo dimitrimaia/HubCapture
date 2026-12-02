@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: '¿Este sitio es de Hub Robotics?',
-    answer: 'No. Es un sitio socio con guías y un código de invitación. La información oficial está en hub.xyz.',
+    answer: 'No. Es un sitio independiente de un participante, con guías y un código de invitación. No está administrado ni avalado por Hub Data, Inc. La información oficial está en hub.xyz.',
   },
 ]
 

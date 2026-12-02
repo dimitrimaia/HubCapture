@@ -17,6 +17,8 @@ export function IntlShell({ idioma, children }: { idioma: IdiomaIntl; children: 
   const t = TEXTOS_INTL[idioma]
   const links = [
     { href: PAGINAS_TRADUZIDAS.inicio[idioma], label: t.nav.inicio },
+    { href: PAGINAS_TRADUZIDAS.hubData[idioma], label: t.nav.hubData },
+    { href: PAGINAS_TRADUZIDAS.ganharGravando[idioma], label: t.nav.ganharGravando },
     { href: PAGINAS_TRADUZIDAS.convide[idioma], label: t.nav.convide },
     { href: PAGINAS_TRADUZIDAS.hubRobotics[idioma], label: t.nav.hubRobotics },
   ]

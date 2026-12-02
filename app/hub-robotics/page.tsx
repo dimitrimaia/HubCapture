@@ -29,7 +29,7 @@ const faqs = [
   {
     question: 'Este site é da Hub Robotics?',
     answer:
-      'Não. Este é um site parceiro de divulgação, com guias e o código de convite. Informações oficiais estão em hub.xyz.',
+      'Não. Este é um site independente de divulgação, mantido por um participante, com guias e o código de convite. Não é administrado nem patrocinado pela Hub Data, Inc. Informações oficiais estão em hub.xyz.',
   },
 ]
 

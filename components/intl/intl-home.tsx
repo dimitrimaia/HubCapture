@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, BadgeCheck, Camera, ChevronDown, ShieldCheck,
 import Image from 'next/image'
 import Link from 'next/link'
 import { PAGINAS_TRADUZIDAS } from '@/lib/i18n'
-import { APP_STORE_URL, PLAY_STORE_URL, REFERRAL_CODE, SIGNUP_URL, SITE_URL } from '@/lib/site'
+import { APP_STORE_URL_INTL, PLAY_STORE_URL_INTL, REFERRAL_CODE, SIGNUP_URL, SITE_URL } from '@/lib/site'
 import { type IdiomaIntl, TEXTOS_INTL } from '@/lib/textos-intl'
 import { ctaClasses } from '../landing/cta-link'
 import { Eyebrow } from '../landing/eyebrow'
@@ -26,7 +26,7 @@ export function IntlHome({ idioma }: { idioma: IdiomaIntl }) {
         alternateName: 'Hub App',
         operatingSystem: 'Android, iOS',
         applicationCategory: 'BusinessApplication',
-        installUrl: [PLAY_STORE_URL, APP_STORE_URL],
+        installUrl: [PLAY_STORE_URL_INTL, APP_STORE_URL_INTL],
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
       {

@@ -17,6 +17,8 @@ export const PAGINAS_TRADUZIDAS = {
   inicio: { pt: '/', en: '/en', es: '/es' },
   convide: { pt: '/convide-e-ganhe', en: '/en/invite-and-earn', es: '/es/invita-y-gana' },
   hubRobotics: { pt: '/hub-robotics', en: '/en/hub-robotics', es: '/es/hub-robotics' },
+  hubData: { pt: '/hub-data', en: '/en/hub-data', es: '/es/hub-data' },
+  ganharGravando: { pt: '/ganhar-dinheiro-treinando-ia', en: '/en/get-paid-to-record-videos', es: '/es/gana-dinero-grabando-videos' },
 } as const satisfies Record<string, Record<Idioma, string>>
 
 export type PaginaTraduzida = keyof typeof PAGINAS_TRADUZIDAS
@@ -42,14 +44,15 @@ export function alternatesIdiomas(pagina: PaginaTraduzida, idioma: Idioma) {
   const p = PAGINAS_TRADUZIDAS[pagina]
   return {
     canonical: p[idioma],
-    languages: { 'pt-BR': p.pt, en: p.en, es: p.es, 'x-default': p.pt },
+    // en-US: a versão em inglês é pensada para os Estados Unidos.
+    languages: { 'pt-BR': p.pt, en: p.en, 'en-US': p.en, es: p.es, 'x-default': p.pt },
   }
 }
 
 /** Mesma lista, com URL completa, para o sitemap. */
 export function idiomasSitemap(pagina: PaginaTraduzida) {
   const p = PAGINAS_TRADUZIDAS[pagina]
-  return { languages: { 'pt-BR': `${SITE_URL}${p.pt}`, en: `${SITE_URL}${p.en}`, es: `${SITE_URL}${p.es}` } }
+  return { languages: { 'pt-BR': `${SITE_URL}${p.pt}`, en: `${SITE_URL}${p.en}`, 'en-US': `${SITE_URL}${p.en}`, es: `${SITE_URL}${p.es}` } }
 }
 
 /** Metadados completos de uma página traduzida (título, descrição, canonical, hreflang, Open Graph). */
