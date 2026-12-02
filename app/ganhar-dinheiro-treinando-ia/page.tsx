@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { articleMetadata, ArticleLayout } from '@/components/landing/article-layout'
+import { alternatesIdiomas } from '@/lib/i18n'
 import { CADASTRO_PATH, CONFIAVEL_PATH, GUIA_PATH, QUANTO_PAGA_PATH, REFERRAL_CODE, TREINAR_IA_PATH, TUTORIAIS_PATH } from '@/lib/site'
 
 const title = 'Ganhar dinheiro treinando IA e robôs pelo celular | Hub Capture'
 const description =
   'Como funciona o treinamento de robôs remunerado da Hub Data: grave tarefas do dia a dia com o celular, ajude a treinar inteligência artificial e receba por hora aprovada via PIX. Código VEMHUB.'
 
-export const metadata: Metadata = articleMetadata(TREINAR_IA_PATH, title, description)
+export const metadata: Metadata = { ...articleMetadata(TREINAR_IA_PATH, title, description), alternates: alternatesIdiomas('ganharGravando', 'pt') }
 
 const faqs = [
   {

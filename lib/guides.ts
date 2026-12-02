@@ -3,6 +3,13 @@ import { CONFIAVEL_PATH, GUIA_PATH, HUB_ROBOTICS_PATH, QUANTO_PAGA_PATH, TREINAR
 
 export const guides = [
   {
+    href: PAGINAS_TRADUZIDAS.hubData.pt,
+    tag: 'Hub Data',
+    title: 'Hub Data: o que é a Hub?',
+    summary: 'A empresa, o app Hub Capture, quanto paga, se é confiável e como entrar.',
+    cta: 'Ler o guia completo',
+  },
+  {
     href: GUIA_PATH,
     tag: 'Hub Capture',
     title: 'Hub Capture: como funciona?',

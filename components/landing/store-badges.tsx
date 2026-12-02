@@ -1,4 +1,4 @@
-import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/site'
+import { APP_STORE_URL, APP_STORE_URL_INTL, PLAY_STORE_URL, PLAY_STORE_URL_INTL } from '@/lib/site'
 import type { Idioma } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
@@ -33,8 +33,8 @@ const TEXTOS: Record<Idioma, { play: [string, string]; apple: [string, string] }
 function lojas(idioma: Idioma) {
   const t = TEXTOS[idioma]
   return [
-    { href: PLAY_STORE_URL, icon: GooglePlayIcon, overline: t.play[0], label: 'Google Play', aria: t.play[1] },
-    { href: APP_STORE_URL, icon: AppleIcon, overline: t.apple[0], label: 'App Store', aria: t.apple[1] },
+    { href: idioma === 'pt' ? PLAY_STORE_URL : PLAY_STORE_URL_INTL, icon: GooglePlayIcon, overline: t.play[0], label: 'Google Play', aria: t.play[1] },
+    { href: idioma === 'pt' ? APP_STORE_URL : APP_STORE_URL_INTL, icon: AppleIcon, overline: t.apple[0], label: 'App Store', aria: t.apple[1] },
   ]
 }
 

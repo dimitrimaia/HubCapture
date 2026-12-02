@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: 'Is this website run by Hub Robotics?',
-    answer: 'No. This is a partner website with guides and an invite code. Official information is at hub.xyz.',
+    answer: 'No. This is an independent website run by a participant, with guides and an invite code. It is not run or endorsed by Hub Data, Inc. Official information is at hub.xyz.',
   },
 ]
 
