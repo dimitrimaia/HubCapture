@@ -2,15 +2,20 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { articleMetadata, ArticleLayout } from '@/components/landing/article-layout'
 import { alternatesIdiomas } from '@/lib/i18n'
-import { CADASTRO_PATH, CONFIAVEL_PATH, GUIA_PATH, HUB_OFICIAL_URL, HUB_ROBOTICS_PATH, QUANTO_PAGA_PATH, TREINAR_IA_PATH } from '@/lib/site'
+import { CADASTRO_PATH, CONFIAVEL_PATH, GUIA_PATH, HUB_LABS_URL, HUB_OFICIAL_URL, HUB_ROBOTICS_PATH, QUANTO_PAGA_PATH, TREINAR_IA_PATH } from '@/lib/site'
 
-const title = 'Hub Robotics: o que é a empresa por trás do Hub Capture'
+const title = 'Hub Robotics (Hub Labs): o que é a empresa por trás do Hub Capture'
 const description =
-  'Hub Robotics (Hub, Hub Data) coleta vídeos de tarefas reais em casas e empresas para treinar robôs e IA. Entenda a empresa, o app Hub Capture e como participar e ganhar por hora.'
+  'Hub Robotics, agora também Hub Labs (Hub, Hub Data), coleta vídeos de tarefas reais em casas e empresas para treinar robôs e IA. Entenda a empresa, o app Hub Capture e como participar e ganhar por hora.'
 
 export const metadata: Metadata = { ...articleMetadata(HUB_ROBOTICS_PATH, title, description), alternates: alternatesIdiomas('hubRobotics', 'pt') }
 
 const faqs = [
+  {
+    question: 'O que é a Hub Labs?',
+    answer:
+      'Hub Labs é o nome que a Hub passou a usar para a parte de robótica (hublabs.com). É a mesma empresa que Hub, Hub Data e Hub Robotics: coleta vídeos em primeira pessoa para treinar robôs e paga quem grava pelo app Hub Capture.',
+  },
   {
     question: 'Hub Robotics, Hub Data e Hub Capture são a mesma empresa?',
     answer:
@@ -35,6 +40,7 @@ const faqs = [
 
 const toc = [
   { id: 'o-que-e', label: 'O que é a Hub Robotics' },
+  { id: 'hub-labs', label: 'Hub Labs: o nome novo' },
   { id: 'por-que', label: 'Por que ela precisa de vídeos' },
   { id: 'hub-capture', label: 'Onde entra o Hub Capture' },
   { id: 'participar', label: 'Como participar' },
@@ -50,7 +56,7 @@ export default function HubRoboticsPage() {
       heading="Hub Robotics: a empresa por trás do Hub Capture"
       intro={
         <p>
-          A <strong>Hub Robotics</strong>, também chamada de <strong>Hub</strong> ou <strong>Hub Data</strong>, é a empresa
+          A <strong>Hub Robotics</strong>, agora também chamada de <strong>Hub Labs</strong>, <strong>Hub</strong> ou <strong>Hub Data</strong>, é a empresa
           que paga pessoas para gravar tarefas reais e usa esses vídeos para treinar robôs. O app em que você grava é o{' '}
           <strong>Hub Capture</strong>.
         </p>
@@ -64,6 +70,16 @@ export default function HubRoboticsPage() {
         apresenta como uma empresa que coleta <strong>dados egocêntricos</strong> em ambientes comerciais e residenciais
         para treinar <strong>modelos de mundo</strong> e <strong>IA incorporada</strong>. Em outras palavras: vídeos
         gravados do ponto de vista de quem faz a tarefa, que ensinam robôs a usar as mãos no mundo real.
+      </p>
+
+      <h2 id="hub-labs">Hub Labs: o nome novo da parte de robótica</h2>
+      <p>
+        A Hub passou a usar o nome <strong>Hub Labs</strong> para a parte de robótica, com site próprio em{' '}
+        <a href={HUB_LABS_URL} target="_blank" rel="noopener noreferrer">
+          hublabs.com
+        </a>{' '}
+        (o link fica no topo do hub.xyz). Hub Labs, Hub Robotics, Hub e Hub Data são a mesma empresa. Para quem grava, nada muda: o app continua sendo o
+        Hub Capture e o cadastro é o mesmo, com o código VEMHUB.
       </p>
 
       <h2 id="por-que">Por que ela precisa de vídeos de pessoas comuns</h2>

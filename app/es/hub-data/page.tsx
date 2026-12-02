@@ -57,7 +57,7 @@ export default function HubDataEs() {
       faqs={faqs}
       relacionadas={[
         { pagina: 'ganharGravando', titulo: 'Gana dinero grabando videos para IA', resumo: 'Por qué pagan por videos en primera persona y cómo empezar.' },
-        { pagina: 'hubRobotics', titulo: 'Hub Robotics', resumo: 'La empresa detrás de la app Hub Capture.' },
+        { pagina: 'hubRobotics', titulo: 'Hub Labs (Hub Robotics)', resumo: 'La empresa detrás de la app Hub Capture.' },
       ]}
     >
       <h2 id="que-es">Qué es Hub Data</h2>

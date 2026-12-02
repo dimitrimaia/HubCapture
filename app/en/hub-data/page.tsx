@@ -1,15 +1,15 @@
 import type { Metadata } from 'next'
 import { IntlArtigo } from '@/components/intl/intl-artigo'
 import { metadadosIdioma, PAGINAS_TRADUZIDAS } from '@/lib/i18n'
-import { HUB_OFICIAL_URL, REFERRAL_CODE, SIGNUP_URL } from '@/lib/site'
+import { HUB_LABS_URL, HUB_OFICIAL_URL, REFERRAL_CODE, SIGNUP_URL } from '@/lib/site'
 
-const title = 'Hub Data (Hub): What It Is, How It Pays & How to Join in the US'
+const title = 'Hub Data & Hub Labs: What Hub Is, How It Pays & How to Join (US)'
 const description =
-  'Hub Data, also known as Hub, pays people to record everyday tasks with their phone to train robots and AI. How the Hub Capture app works, how pay works, whether it is legit and how to join from the United States.'
+  'Hub Data (Hub, Hub Labs) pays people to record everyday tasks with their phone to train robots and AI. How the Hub Capture app works, how pay works, whether it is legit and how to join from the United States.'
 
 export const metadata: Metadata = {
   ...metadadosIdioma('hubData', 'en', title, description),
-  keywords: ['hub data', 'hub', 'hub data app', 'hub data review', 'is hub data legit', 'hub data jobs', 'hub capture app', 'hub robotics', 'hub labs', 'get paid to record videos'],
+  keywords: ['hub data', 'hub', 'hub data app', 'hub data review', 'is hub data legit', 'hub data jobs', 'hub capture app', 'hub robotics', 'hub labs', 'hublabs', 'get paid to record videos'],
 }
 
 const faqs = [
@@ -71,7 +71,7 @@ export default function HubDataEn() {
       faqs={faqs}
       relacionadas={[
         { pagina: 'ganharGravando', titulo: 'Get paid to record videos for AI', resumo: 'Why companies pay for first-person videos and what the work looks like.' },
-        { pagina: 'hubRobotics', titulo: 'Hub Robotics', resumo: 'The company behind the Hub Capture app.' },
+        { pagina: 'hubRobotics', titulo: 'Hub Labs (Hub Robotics)', resumo: 'The company behind the Hub Capture app.' },
         { pagina: 'convide', titulo: 'Invite & Earn', resumo: 'How referrals work and where to find your invite link.' },
       ]}
     >
@@ -96,7 +96,11 @@ export default function HubDataEn() {
           <strong>Hub</strong>: the brand used on hub.xyz and in the app.
         </li>
         <li>
-          <strong>Hub Labs</strong> / <strong>Hub Robotics</strong>: names used for the robotics and research side.
+          <strong>Hub Labs</strong> (the newer name, at{' '}
+          <a href={HUB_LABS_URL} target="_blank" rel="noopener noreferrer">
+            hublabs.com
+          </a>
+          ) / <strong>Hub Robotics</strong>: the robotics and research side.
         </li>
         <li>
           <strong>Hub Capture</strong> (also called the Hub app): the Android and iPhone app where you pick tasks, record and track approved hours.

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArticleLayout } from '@/components/landing/article-layout'
 import { alternatesIdiomas, PAGINAS_TRADUZIDAS } from '@/lib/i18n'
-import { CONFIAVEL_PATH, GUIA_PATH, HUB_OFICIAL_URL, HUB_ROBOTICS_PATH, QUANTO_PAGA_PATH, REFERRAL_CODE, SIGNUP_URL, TREINAR_IA_PATH } from '@/lib/site'
+import { CONFIAVEL_PATH, GUIA_PATH, HUB_LABS_URL, HUB_OFICIAL_URL, HUB_ROBOTICS_PATH, QUANTO_PAGA_PATH, REFERRAL_CODE, SIGNUP_URL, TREINAR_IA_PATH } from '@/lib/site'
 
 const caminho = PAGINAS_TRADUZIDAS.hubData.pt
 const title = 'Hub Data (Hub): o que é, como funciona, quanto paga e como entrar'
@@ -12,7 +12,7 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  keywords: ['hub data', 'hub', 'hub data app', 'hub data o que é', 'hub data paga', 'hub data é confiável', 'hub data cadastro', 'hub capture', 'hub robotics', 'hub labs'],
+  keywords: ['hub data', 'hub', 'hub data app', 'hub data o que é', 'hub data paga', 'hub data é confiável', 'hub data cadastro', 'hub capture', 'hub robotics', 'hub labs', 'hublabs'],
   alternates: alternatesIdiomas('hubData', 'pt'),
   openGraph: { type: 'article', title, description, url: caminho, locale: 'pt_BR' },
 }
@@ -103,7 +103,11 @@ export default function HubDataPage() {
           <strong>Hub</strong>: a marca, usada no app e no site hub.xyz.
         </li>
         <li>
-          <strong>Hub Labs</strong> e <strong>Hub Robotics</strong>: nomes ligados à parte de robótica e pesquisa. Veja{' '}
+          <strong>Hub Labs</strong> (nome novo, site{' '}
+          <a href={HUB_LABS_URL} target="_blank" rel="noopener noreferrer">
+            hublabs.com
+          </a>
+          ) e <strong>Hub Robotics</strong>: a parte de robótica e pesquisa. Veja{' '}
           <Link href={HUB_ROBOTICS_PATH}>Hub Robotics: a empresa</Link>.
         </li>
         <li>

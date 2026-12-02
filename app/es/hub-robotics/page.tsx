@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { IntlArtigo } from '@/components/intl/intl-artigo'
 import { metadadosIdioma } from '@/lib/i18n'
-import { HUB_OFICIAL_URL, SIGNUP_URL } from '@/lib/site'
+import { HUB_LABS_URL, HUB_OFICIAL_URL, SIGNUP_URL } from '@/lib/site'
 
-const title = 'Hub Robotics: la empresa detrás de la app Hub Capture'
+const title = 'Hub Labs (Hub Robotics): la empresa detrás de la app Hub Capture'
 const description =
-  'Hub Robotics (Hub, Hub Data) recopila videos de tareas reales en hogares y empresas para entrenar robots e IA. Conoce la empresa, la app Hub Capture y cómo participar y cobrar por hora.'
+  'Hub Labs, también llamada Hub Robotics, Hub o Hub Data, recopila videos de tareas reales en hogares y empresas para entrenar robots e IA. Conoce la empresa, la app Hub Capture y cómo participar y cobrar por hora.'
 
 export const metadata: Metadata = metadadosIdioma('hubRobotics', 'es', title, description)
 
@@ -37,16 +37,17 @@ export default function HubRoboticsEs() {
       title={title}
       description={description}
       eyebrow="La empresa"
-      heading="Hub Robotics: la empresa detrás de Hub Capture"
+      heading="Hub Labs: la empresa detrás de Hub Capture"
       intro={
         <p>
-          <strong>Hub Robotics</strong>, también llamada <strong>Hub</strong> o <strong>Hub Data</strong>, es la empresa que paga
+          <strong>Hub Labs</strong>, también llamada <strong>Hub Robotics</strong>, <strong>Hub</strong> o <strong>Hub Data</strong>, es la empresa que paga
           a personas por grabar tareas reales y usa esos videos para entrenar robots. La app con la que grabas es{' '}
           <strong>Hub Capture</strong>.
         </p>
       }
       toc={[
-        { id: 'que-es', label: 'Qué es Hub Robotics' },
+        { id: 'labs', label: 'Hub Labs y Hub Robotics' },
+        { id: 'que-es', label: 'Qué hace la empresa' },
         { id: 'por-que', label: 'Por qué necesita videos' },
         { id: 'app', label: 'Dónde entra Hub Capture' },
         { id: 'unirse', label: 'Cómo participar' },
@@ -54,7 +55,15 @@ export default function HubRoboticsEs() {
       faqs={faqs}
       relacionadas={[{ pagina: 'convide', titulo: 'Invita y Gana – Hub Data', resumo: 'Cómo funcionan las invitaciones y dónde está tu enlace.' }]}
     >
-      <h2 id="que-es">Qué es Hub Robotics</h2>
+      <h2 id="labs">Hub Labs y Hub Robotics: la misma empresa</h2>
+      <p>
+        <strong>Hub Labs</strong> es el nombre que Hub usa ahora para su área de robótica, con sitio propio en{' '}
+        <a href={HUB_LABS_URL} target="_blank" rel="noopener noreferrer">
+          hublabs.com
+        </a>
+        . También se la llama Hub Robotics, Hub o Hub Data: es la misma empresa. Para quien graba no cambia nada: sigues usando la app Hub Capture.
+      </p>
+      <h2 id="que-es">Qué hace la empresa</h2>
       <p>
         En su{' '}
         <a href={HUB_OFICIAL_URL} target="_blank" rel="noopener noreferrer">

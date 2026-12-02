@@ -20,6 +20,8 @@ export const CONFIAVEL_PATH = '/hub-data-e-confiavel'
 export const TREINAR_IA_PATH = '/ganhar-dinheiro-treinando-ia'
 export const HUB_ROBOTICS_PATH = '/hub-robotics'
 export const HUB_OFICIAL_URL = 'https://hub.xyz'
+/** Nome novo que a Hub usa para a parte de robótica (link no topo do hub.xyz). */
+export const HUB_LABS_URL = 'https://hublabs.com'
 
 // Domínio oficial fixo: canonical, sitemap e Open Graph sempre apontam para hubcapture.app
 // (nunca para o *.vercel.app), senão o Google indexa o domínio errado.
