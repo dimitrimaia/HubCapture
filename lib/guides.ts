@@ -40,8 +40,8 @@ export const guides = [
   {
     href: HUB_ROBOTICS_PATH,
     tag: 'A empresa',
-    title: 'Hub Robotics: o que é?',
-    summary: 'A empresa por trás do Hub Capture, o que ela faz com os vídeos e como participar.',
+    title: 'Hub Robotics (Hub Labs): o que é?',
+    summary: 'A empresa por trás do Hub Capture (agora também Hub Labs), o que ela faz com os vídeos e como participar.',
     cta: 'Conhecer a Hub',
   },
   {

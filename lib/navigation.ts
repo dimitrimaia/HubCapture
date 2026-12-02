@@ -28,6 +28,6 @@ export const guiaLinks = [
   { href: PAGINAS_TRADUZIDAS.hubData.pt, label: 'Hub Data', resumo: 'O que é a Hub, como funciona e como entrar' },
   { href: GUIA_PATH, label: 'Hub Capture App', resumo: 'Como funciona, download e cadastro' },
   { href: TREINAR_IA_PATH, label: 'Ganhar dinheiro treinando IA', resumo: 'Renda extra treinando robôs pelo celular' },
-  { href: HUB_ROBOTICS_PATH, label: 'Hub Robotics', resumo: 'A empresa por trás do Hub Capture' },
+  { href: HUB_ROBOTICS_PATH, label: 'Hub Robotics (Hub Labs)', resumo: 'A empresa por trás do Hub Capture' },
   { href: CONFIAVEL_PATH, label: 'Hub Data é confiável?', resumo: 'Privacidade, pagamentos e cuidados' },
 ]

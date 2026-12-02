@@ -47,7 +47,7 @@ export type TextosIntl = {
 export const TEXTOS_INTL: Record<IdiomaIntl, TextosIntl> = {
   en: {
     tagline: 'Independent site',
-    nav: { inicio: 'Home', convide: 'Invite & Earn', hubRobotics: 'Hub Robotics', hubData: 'Hub Data', ganharGravando: 'Get paid to record', cadastrar: 'Sign up', menu: 'Pages' },
+    nav: { inicio: 'Home', convide: 'Invite & Earn', hubRobotics: 'Hub Labs', hubData: 'Hub Data', ganharGravando: 'Get paid to record', cadastrar: 'Sign up', menu: 'Pages' },
     rodape: {
       sobre: 'Hub Capture: record real-world tasks with your phone in the Hub app and get paid for every approved hour.',
       aviso: `Independent site run by a participant who shares invite code ${REFERRAL_CODE}. It is not Hub's official website and is not run, endorsed or sponsored by Hub Data, Inc. Earnings vary and are not guaranteed; official rates and terms are at hub.xyz.`,
@@ -66,7 +66,7 @@ export const TEXTOS_INTL: Record<IdiomaIntl, TextosIntl> = {
     cta: `Sign up with ${REFERRAL_CODE}`,
     home: {
       title: 'Hub Data & Hub Capture App: Get Paid to Record Videos for AI (US)',
-      description: `Hub Capture is the Hub Data app that pays you per approved hour to record everyday tasks with your phone and help train robots and AI. Now starting in the US. Free sign-up with code ${REFERRAL_CODE}.`,
+      description: `Hub Capture is the Hub Data (Hub Labs) app that pays you per approved hour to record everyday tasks with your phone and help train robots and AI. Now starting in the US. Free sign-up with code ${REFERRAL_CODE}.`,
       selo: 'Hub Capture · Hub Data',
       titulo: 'Film it,',
       destaque: 'get paid.',
@@ -128,7 +128,7 @@ export const TEXTOS_INTL: Record<IdiomaIntl, TextosIntl> = {
   },
   es: {
     tagline: 'Sitio independiente',
-    nav: { inicio: 'Inicio', convide: 'Invita y Gana', hubRobotics: 'Hub Robotics', hubData: 'Hub Data', ganharGravando: 'Gana grabando', cadastrar: 'Registrarse', menu: 'Páginas' },
+    nav: { inicio: 'Inicio', convide: 'Invita y Gana', hubRobotics: 'Hub Labs', hubData: 'Hub Data', ganharGravando: 'Gana grabando', cadastrar: 'Registrarse', menu: 'Páginas' },
     rodape: {
       sobre: 'Hub Capture: graba tareas del mundo real con tu celular en la app Hub y gana por cada hora aprobada.',
       aviso: `Sitio independiente de un participante que comparte el código de invitación ${REFERRAL_CODE}. No es el sitio oficial de Hub ni está administrado, avalado o patrocinado por Hub Data, Inc. Las ganancias varían y no están garantizadas; valores y términos oficiales en hub.xyz.`,
