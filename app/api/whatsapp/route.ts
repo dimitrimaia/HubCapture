@@ -1,6 +1,6 @@
 import { after } from 'next/server'
 import { registrarErro } from '@/lib/auditoria'
-import { AssistenteIndisponivel, gerarResposta, limparHistorico } from '@/lib/assistente'
+import { AssistenteIndisponivel, gerarResposta, limparHistorico, CONTEXTO_FILA } from '@/lib/assistente'
 import { AVISO_HUMANO, pediuHumano, pedirHumano, registrarDoCliente, registrarMensagem } from '@/lib/atendimento'
 import { marcarRespondeuWhatsapp } from '@/lib/leads'
 import { variantesE164 } from '@/lib/phone'
@@ -120,8 +120,9 @@ async function atender(mensagem: MensagemRecebida) {
     return
   }
 
-  // Uma pessoa da equipe está cuidando (ou vai cuidar): o assistente fica quieto.
-  if (atendimento && (atendimento.status === 'aguardando' || atendimento.status === 'humano')) return
+  // Alguém da equipe assumiu: o assistente fica quieto. Na fila ("aguardando"), ele continua tentando resolver.
+  if (atendimento && atendimento.status === 'humano') return
+  const naFila = atendimento?.status === 'aguardando'
 
   await marcarComoLida(mensagem.id).catch((error) => console.warn('[whatsapp] marcar como lida:', error))
 
@@ -136,7 +137,7 @@ async function atender(mensagem: MensagemRecebida) {
     : (mensagem.texto as string)
 
   if (atendimento && mensagem.texto && pediuHumano(mensagem.texto)) {
-    await pedirHumano(atendimento.id)
+    if (!naFila) await pedirHumano(atendimento.id)
     await responderComoBot(mensagem.de, AVISO_HUMANO, id)
     return
   }
@@ -144,7 +145,7 @@ async function atender(mensagem: MensagemRecebida) {
   const historico = limparHistorico([...(await carregarConversa(mensagem.de)), { role: 'user', content: textoDaPessoa }])
   let resposta: string
   try {
-    resposta = await gerarResposta(historico, 'whatsapp', imagem ?? undefined)
+    resposta = await gerarResposta(historico, 'whatsapp', imagem ?? undefined, naFila ? CONTEXTO_FILA : undefined)
   } catch (error) {
     if (!(error instanceof AssistenteIndisponivel)) throw error
     console.error('[whatsapp] Assistente indisponível:', error.message)

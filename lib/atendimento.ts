@@ -26,7 +26,7 @@ export type MensagemAtendimento = typeof mensagensAtendimento.$inferSelect
 export const JANELA_WHATSAPP_MS = 24 * 60 * 60 * 1000
 
 export const AVISO_HUMANO =
-  'Certo! Chamei alguém da equipe 🙋 Assim que possível uma pessoa responde aqui mesmo. Enquanto isso, pode ir escrevendo sua dúvida.'
+  'Certo! Já avisei a equipe 🙋 Enquanto uma pessoa não chega, me conta com detalhes qual é a dúvida (ou o erro que aparece) que eu já tento resolver por aqui.'
 
 /** O código secreto do visitante do site nunca é guardado: só o hash. */
 export function hashVisitante(codigo: string) {

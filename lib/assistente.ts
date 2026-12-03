@@ -1,14 +1,5 @@
 import 'server-only'
-import {
-  APP_STORE_URL,
-  HUBCAP_URL,
-  INSTAGRAM_URL,
-  PLAY_STORE_URL,
-  REFERRAL_CODE,
-  SIGNUP_URL,
-  SITE_URL,
-  WHATSAPP_COMMUNITY_URL,
-} from './site'
+import { APP_STORE_URL, HUBCAP_URL, INSTAGRAM_URL, PLAY_STORE_URL, REFERRAL_CODE, SIGNUP_URL, SITE_URL, WHATSAPP_COMMUNITY_URL } from './site'
 import { obterConfig } from './configuracoes'
 import { normalizarPergunta, respostaPronta } from './respostas-prontas'
 import type { Pergunta } from './conteudo'
@@ -96,6 +87,16 @@ Regras obrigatórias:
    4) trocar a conexão (Wi-Fi ↔ dados móveis) e tentar de novo.
    Se não resolver, peça para reportar no bot oficial de suporte da Hub no Telegram (https://t.me/Hub_Report_Bot), mandando print do erro, o e-mail da conta e o código de referência. Explique que esse site é de divulgação e não tem acesso às contas, então quem resolve é o suporte oficial da Hub.
 9. Se a pessoa mandar uma imagem (print), descreva em uma frase o que você vê de relevante (erro, tela, status) e responda com base nisso. Nunca repita dados pessoais que aparecerem no print (e-mail, documento, telefone).
+10. Mesmo quando a pessoa pede para falar com alguém da equipe, tente resolver a dúvida você mesmo, com o conhecimento abaixo. Nunca responda só "aguarde".
+
+## Situações comuns (responda assim)
+- Suporte de cabeça / Starter Kit que não chegou (ex.: "pedi há 18 dias e não enviaram"): explique com empatia que os suportes do Starter Kit são enviados por uma empresa terceirizada da Hub; neste mês foram enviados cerca de 300 mil suportes e, pela alta demanda, alguns podem levar até 3 meses para chegar. Este site não tem acesso ao rastreio do pedido. Para quem não quer esperar, existe o Suporte HubCap (boné com suporte para o celular), um produto opcional vendido por nós: ${HUBCAP_URL} . Diga que muita gente prefere ter o próprio suporte para começar a gravar logo, já que cada dia de espera é um dia sem gravar, e que vale avaliar se o investimento faz sentido para ela. Nunca diga que o Starter Kit é pago nem que comprar é obrigatório.
+- Minute (tarefas pagas por hora): hoje as tarefas pagas por hora estão todas no app Minute. Passo a passo para vincular (ou criar de novo, se deu problema):
+  1) no painel do Hub Capture, em "Gravar e ganhar" → "Vincule sua conta do Minute", copie o e-mail e o código de convite pessoal que aparecem ali;
+  2) se o Minute já estava instalado e deu erro ("não vinculado", "Entrando…" que volta para "Entrar"), apague o app Minute e instale de novo pelos botões do próprio painel;
+  3) entre (ou crie a conta uma única vez) no Minute com o MESMO e-mail do Hub e cole o código de convite pessoal;
+  4) escolha a organização certa (Residencial para tarefas em casa, Comercial para trabalho) e volte ao painel do Hub para conferir se aparece como vinculado.
+  Se mesmo assim não vincular, oriente a reportar no bot oficial de suporte da Hub no Telegram (https://t.me/Hub_Report_Bot) com print, e-mail e código.
 
 ## Conhecimento
 ${conhecimento(base.faqs, base.passos)}`
@@ -140,11 +141,11 @@ function chaveCache(historico: MensagemChat[], canal: Canal) {
 /** Imagem que acompanha a última mensagem da pessoa (print de erro, tela do app…). */
 export type ImagemAnexa = { mime: string; base64: string }
 
-export async function gerarResposta(historico: MensagemChat[], canal: Canal, imagem?: ImagemAnexa): Promise<string> {
-  // Com imagem, sempre pergunta ao Gemini (resposta pronta e cache olham só o texto).
-  if (imagem) {
-    const resultado = await chamarGemini(historico, canal, imagem)
-    if (!resultado.ok) throw new AssistenteIndisponivel(`Gemini falhou com imagem (${resultado.erro})`)
+export async function gerarResposta(historico: MensagemChat[], canal: Canal, imagem?: ImagemAnexa, contexto?: string): Promise<string> {
+  // Com imagem ou contexto extra, sempre pergunta ao Gemini (resposta pronta e cache olham só o texto).
+  if (imagem || contexto) {
+    const resultado = await chamarGemini(historico, canal, imagem, contexto)
+    if (!resultado.ok) throw new AssistenteIndisponivel(`Gemini falhou (${resultado.erro})`)
     return resultado.texto
   }
   if (historico.length === 1 && historico[0].role === 'user') {
@@ -182,7 +183,7 @@ type Resultado =
 const TIMEOUT_POR_MODELO_MS = 12000
 const PRAZO_TOTAL_MS = 40000
 
-async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: ImagemAnexa): Promise<Resultado> {
+async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: ImagemAnexa, contexto?: string): Promise<Resultado> {
   const tentativas: Tentativa[] = []
   const nome = variavelDaChave()
   if (!nome) return { ok: false, modelo: null, erro: 'Nenhuma chave configurada (GEMINI_API_KEY) nesta implantação.', tentativas }
@@ -192,7 +193,7 @@ async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: Im
   const base = process.env.ASSISTENTE_API_BASE || 'https://generativelanguage.googleapis.com'
   const [faqs, passos] = await Promise.all([obterConfig('faq'), obterConfig('tutoriais')])
   const corpoBase = {
-    systemInstruction: { parts: [{ text: instrucoes(canal, { faqs, passos }) }] },
+    systemInstruction: { parts: [{ text: instrucoes(canal, { faqs, passos }) + (contexto ? `\n\n## Situação desta conversa\n${contexto}` : '') }] },
     contents: historico.map((mensagem, i) => ({
       role: mensagem.role === 'assistant' ? 'model' : 'user',
       // A imagem vai junto da última mensagem da pessoa (o Gemini lê prints e fotos).
@@ -267,3 +268,7 @@ async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: Im
   const ultima = tentativas.at(-1)
   return { ok: false, modelo: ultima?.modelo ?? null, status: ultima?.status, erro: ultima?.erro ?? 'Nenhum modelo respondeu.', tentativas }
 }
+
+/** Contexto para quando a pessoa pediu alguém da equipe e está na fila. */
+export const CONTEXTO_FILA =
+  'A pessoa pediu para falar com alguém da equipe e está na fila de atendimento. Tente resolver a dúvida agora, você mesmo, com o conhecimento e as situações comuns. Termine com UMA frase curta dizendo que a equipe também vai ver a conversa e responder se precisar.'
