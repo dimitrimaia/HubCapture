@@ -1,4 +1,4 @@
-import { AssistenteIndisponivel, gerarResposta, limparHistorico } from '@/lib/assistente'
+import { AssistenteIndisponivel, gerarResposta, limparHistorico, CONTEXTO_FILA } from '@/lib/assistente'
 import { AVISO_HUMANO, codigoVisitanteValido, hashVisitante, pediuHumano, pedirHumano, registrarDoCliente, registrarMensagem } from '@/lib/atendimento'
 import { registrarErro } from '@/lib/auditoria'
 import { ipDoPedido } from '@/lib/ip'
@@ -36,20 +36,21 @@ export async function POST(request: Request) {
       })
     : null
 
-  if (atendimento && atendimento.status === 'bot' && pediuHumano(pergunta)) {
+  if (atendimento && (atendimento.status === 'bot' || atendimento.status === 'aguardando') && pediuHumano(pergunta)) {
     await pedirHumano(atendimento.id)
     await registrarMensagem(atendimento.id, 'bot', AVISO_HUMANO).catch(() => null)
     return Response.json({ ok: true, resposta: AVISO_HUMANO, modo: 'aguardando' })
   }
-  // Uma pessoa da equipe está cuidando (ou vai cuidar): o assistente não responde.
-  if (atendimento && (atendimento.status === 'aguardando' || atendimento.status === 'humano')) {
+  // Alguém da equipe assumiu: o assistente não responde. Na fila, ele continua tentando resolver.
+  if (atendimento && atendimento.status === 'humano') {
     return Response.json({ ok: true, resposta: null, modo: atendimento.status, atendente: atendimento.atendenteNome })
   }
+  const naFila = atendimento?.status === 'aguardando'
 
   try {
-    const resposta = await gerarResposta(historico, 'site')
+    const resposta = await gerarResposta(historico, 'site', undefined, naFila ? CONTEXTO_FILA : undefined)
     if (atendimento) await registrarMensagem(atendimento.id, 'bot', resposta).catch(() => null)
-    return Response.json({ ok: true, resposta, modo: 'bot' })
+    return Response.json({ ok: true, resposta, modo: naFila ? 'aguardando' : 'bot' })
   } catch (error) {
     await registrarErro('chat', error)
     // Sem chave ou com o Gemini fora do ar, as respostas prontas continuam funcionando; o resto vira 503.

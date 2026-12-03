@@ -136,6 +136,31 @@ export function CentralAtendimento({ modelos, atendente, inicial }: { modelos: M
   const [contagem, setContagem] = useState<Contagem>(null)
   const [erro, setErro] = useState<string | null>(null)
   const [aberta, setAberta] = useState<string | null>(inicial)
+  const [iaFila, setIaFila] = useState<{ rodando: boolean; texto: string | null }>({ rodando: false, texto: null })
+
+  /** A IA responde, em lotes, quem está na fila e ficou sem resposta (a conversa continua na fila). */
+  async function responderFilaComIa() {
+    setIaFila({ rodando: true, texto: 'A IA está respondendo…' })
+    const total = { respondidas: 0, janelaFechada: 0, jaRespondidas: 0, erros: 0 }
+    for (let rodada = 0; rodada < 25; rodada++) {
+      const r = await fetch('/api/equipe/atendimento/responder-fila', { method: 'POST' }).catch(() => null)
+      const d = await r?.json().catch(() => null)
+      if (!d?.ok) {
+        total.erros++
+        break
+      }
+      total.respondidas += d.respondidas
+      total.janelaFechada = d.janelaFechada
+      total.jaRespondidas = d.jaRespondidas
+      total.erros += d.erros
+      setIaFila({ rodando: true, texto: `A IA respondeu ${total.respondidas}…` })
+      if (!d.restantes || (d.respondidas === 0 && d.erros > 0)) break
+    }
+    const partes = [`IA respondeu ${total.respondidas} ${total.respondidas === 1 ? 'conversa' : 'conversas'}.`]
+    if (total.janelaFechada) partes.push(`${total.janelaFechada} no WhatsApp passaram de 24 h (só com modelo pago ou pela Fila de chamadas).`)
+    if (total.erros) partes.push(`${total.erros} deram erro (veja Saúde do sistema).`)
+    setIaFila({ rodando: false, texto: partes.join(' ') })
+  }
 
   useAtualizar(
     async () => {
@@ -218,6 +243,22 @@ export function CentralAtendimento({ modelos, atendente, inicial }: { modelos: M
             </select>
           </div>
         </div>
+        {aba === 'fila' && (contagem?.fila ?? 0) > 0 && (
+          <div className="flex flex-col gap-1.5 border-b border-border px-3 py-2.5">
+            <button
+              type="button"
+              disabled={iaFila.rodando}
+              onClick={responderFilaComIa}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-sm font-medium text-primary-foreground disabled:opacity-60"
+            >
+              {iaFila.rodando ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Bot className="size-4" aria-hidden="true" />}
+              IA responder quem está sem resposta
+            </button>
+            <p className="text-[11px] text-muted-foreground" role="status">
+              {iaFila.texto ?? 'A IA tenta resolver cada dúvida; as conversas continuam na fila para a equipe.'}
+            </p>
+          </div>
+        )}
         <div className="min-h-0 flex-1 overflow-y-auto">
           {erro ? (
             <p className="p-4 text-sm text-destructive">{erro}</p>
