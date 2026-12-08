@@ -48,7 +48,7 @@ const PADROES: Chaves = {
   conteudo_hubcap: HUBCAP_PADRAO,
   conteudo_comunidade: COMUNIDADE_PADRAO,
   aviso_assistente:
-    'Pagamentos e saques: o app da Hub está em manutenção. Assim que o saque que está em processamento for liberado, os próximos também serão liberados. Não informe data nem prazo.',
+    'Pagamentos e saques atrasados ou pendentes: explique que o app da Hub está em manutenção nos pagamentos e que, assim que o saque que está em processamento for liberado, os próximos também serão liberados na sequência. Não informe data nem prazo e não diga que o valor está garantido. Se mesmo depois de normalizar o saque continuar pendente, aí sim a pessoa reporta no bot oficial do Telegram com print.',
 }
 
 const CACHE_MS = 60_000
