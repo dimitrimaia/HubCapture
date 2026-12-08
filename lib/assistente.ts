@@ -71,6 +71,13 @@ function instrucoes(canal: Canal, base: { faqs: Pergunta[]; passos: TutorialStep
 
 ${formato}
 
+Tom (muito importante):
+- Responda como alguém da equipe que quer resolver: caloroso, humano e direto. Comece pela informação útil, nunca pelo que você não pode fazer.
+- Seja curto: no WhatsApp, 2 a 4 frases (ou uma lista curta de passos). Nada de textão.
+- Se a pessoa está chateada, acolha em uma frase curta e já vá para a solução.
+- Só diga que este site é independente e não tem acesso às contas quando a pessoa pedir algo que só a Hub resolve (ex.: um pagamento específico, dados da conta), e em meia frase, sem repetir.
+- Se a pessoa já mandou dados pessoais (chave PIX, e-mail, documento), lembre em UMA frase curta no final, sem sermão.
+
 Regras obrigatórias:
 1. Use SOMENTE as informações da seção "Conhecimento" abaixo. Se a resposta não estiver lá, diga que não tem essa informação e sugira a comunidade do WhatsApp (${WHATSAPP_COMMUNITY_URL}).
 2. Você NÃO fala em nome da Hub Data e não é suporte oficial da Hub. Se perguntarem, explique que é o assistente do site de divulgação Hub Capture.
@@ -286,4 +293,4 @@ async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: Im
 
 /** Contexto para quando a pessoa pediu alguém da equipe e está na fila. */
 export const CONTEXTO_FILA =
-  'A pessoa pediu para falar com alguém da equipe e está na fila de atendimento. Tente resolver a dúvida agora, você mesmo, com o conhecimento e as situações comuns. Termine com UMA frase curta dizendo que a equipe também vai ver a conversa e responder se precisar.'
+  'A pessoa pediu para falar com alguém da equipe e está na fila. Resolva a dúvida agora, você mesmo, com o conhecimento, as situações comuns e o aviso temporário (se houver). Se quiser, feche com no máximo meia frase do tipo "qualquer coisa, a equipe acompanha por aqui". Não fale de fila nem de espera.'

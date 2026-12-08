@@ -46,7 +46,8 @@ export async function responderFilaComIa() {
   await Promise.all(
     pendentes.slice(0, POR_VEZ).map(async ({ atendimento, historico }) => {
       try {
-        const resposta = await gerarResposta(historico, atendimento.canal === 'whatsapp' ? 'whatsapp' : 'site', undefined, CONTEXTO_FILA)
+        // Texto simples nos dois canais: no site, a resposta chega como mensagem da equipe (sem markdown).
+        const resposta = await gerarResposta(historico, 'whatsapp', undefined, CONTEXTO_FILA)
         if (atendimento.canal === 'whatsapp') {
           const enviado = (await enviarTexto(atendimento.contato, resposta)) as { messages?: { id?: string }[] } | undefined
           await registrarMensagem(atendimento.id, 'bot', resposta, { wamid: enviado?.messages?.[0]?.id })

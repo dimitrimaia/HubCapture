@@ -423,8 +423,8 @@ function Balao({ role, content, erro, autor }: Mensagem) {
             : 'self-start rounded-bl-md bg-foreground/[0.06]',
       )}
     >
-      {autor && <p className="mb-0.5 text-xs font-semibold text-primary">{autor} · equipe</p>}
-      {minha || autor ? <p className="whitespace-pre-wrap">{content}</p> : <Markdown texto={content} />}
+      {autor && <p className="mb-0.5 text-xs font-semibold text-primary">{autor === 'Assistente' ? 'Assistente' : `${autor} · equipe`}</p>}
+      {minha ? <p className="whitespace-pre-wrap">{content}</p> : <Markdown texto={content} />}
     </li>
   )
 }
