@@ -33,6 +33,8 @@ type Chaves = {
   conteudo_como_funciona: ConteudoComoFunciona
   conteudo_hubcap: ConteudoHubcap
   conteudo_comunidade: ConteudoComunidade
+  /** Aviso temporário que a IA usa nas respostas (ex.: pagamentos em manutenção). Vazio = sem aviso. */
+  aviso_assistente: string
 }
 
 const PADROES: Chaves = {
@@ -45,6 +47,8 @@ const PADROES: Chaves = {
   conteudo_como_funciona: COMO_FUNCIONA_PADRAO,
   conteudo_hubcap: HUBCAP_PADRAO,
   conteudo_comunidade: COMUNIDADE_PADRAO,
+  aviso_assistente:
+    'Pagamentos e saques: o app da Hub está em manutenção. Assim que o saque que está em processamento for liberado, os próximos também serão liberados. Não informe data nem prazo.',
 }
 
 const CACHE_MS = 60_000
@@ -59,7 +63,8 @@ export async function obterConfig<K extends keyof Chaves>(chave: K, { fresco = f
   if (db) {
     try {
       const [linha] = await db.select().from(configuracoes).where(eq(configuracoes.chave, chave))
-      if (linha?.valor) valor = linha.valor as Chaves[K]
+      // "" também vale (ex.: aviso da IA apagado); só sem linha fica o padrão.
+      if (linha && linha.valor !== null && linha.valor !== undefined) valor = linha.valor as Chaves[K]
     } catch (error) {
       console.error('[configuracoes]', error)
     }

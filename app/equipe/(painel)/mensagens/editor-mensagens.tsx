@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react'
 import { MARCADORES, type ModeloMensagem, preencherMensagem } from '@/lib/mensagens'
 import type { RespostaPronta } from '@/lib/respostas-prontas'
 import { cn } from '@/lib/utils'
-import { type EstadoMensagens, restaurarMensagens, salvarMensagens } from './actions'
+import { type EstadoMensagens, restaurarMensagens, salvarAvisoAssistente, salvarMensagens } from './actions'
 
 type Detalhe<T> = { valor: T; editado: boolean; atualizadoEm: string | null; atualizadoPor: string | null }
 
@@ -227,17 +227,67 @@ function EditorRespostas({ detalhe }: { detalhe: Detalhe<RespostaPronta[]> }) {
   )
 }
 
+function EditorAviso({ detalhe }: { detalhe: Detalhe<string> }) {
+  const [texto, setTexto] = useState(detalhe.valor)
+  const [estado, setEstado] = useState<EstadoMensagens>({})
+  const [salvando, iniciar] = useTransition()
+  const salvar = (valor: string) => iniciar(async () => setEstado(await salvarAvisoAssistente(valor)))
+  return (
+    <section className={cn('rounded-2xl border p-4 sm:p-5', texto.trim() ? 'border-amber-500/40 bg-amber-500/5' : 'border-border bg-card/60')}>
+      <h2 className="text-base font-semibold">Aviso temporário para a IA</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Algo que está acontecendo agora (ex.: pagamentos em manutenção). A IA usa este aviso no WhatsApp e no chat do site quando o assunto aparece. Apague
+        quando não valer mais.
+      </p>
+      <textarea
+        className={cn(campo, 'mt-3 min-h-28')}
+        value={texto}
+        maxLength={1500}
+        onChange={(e) => setTexto(e.target.value)}
+        placeholder="Sem aviso no momento."
+      />
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          disabled={salvando}
+          onClick={() => salvar(texto)}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-60"
+        >
+          {salvando ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Save className="size-4" aria-hidden="true" />}
+          Salvar aviso
+        </button>
+        <button
+          type="button"
+          disabled={salvando || !texto.trim()}
+          onClick={() => {
+            setTexto('')
+            salvar('')
+          }}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-4 text-sm hover:bg-foreground/5 disabled:opacity-50"
+        >
+          <Trash2 className="size-4" aria-hidden="true" /> Apagar aviso
+        </button>
+        {estado.ok && <span className="text-xs text-primary">{estado.ok}</span>}
+        {estado.erro && <span className="text-xs text-destructive">{estado.erro}</span>}
+      </div>
+    </section>
+  )
+}
+
 export function EditorMensagens({
   cadastro,
   colab,
   respostas,
+  aviso,
 }: {
   cadastro: Detalhe<ModeloMensagem[]>
   colab: Detalhe<ModeloMensagem[]>
   respostas: Detalhe<RespostaPronta[]>
+  aviso: Detalhe<string>
 }) {
   return (
     <div className="mt-6 flex flex-col gap-6">
+      <EditorAviso detalhe={aviso} />
       <EditorModelos
         chave="modelos_cadastro"
         titulo="Chamadas de Cadastro"
