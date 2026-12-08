@@ -27,6 +27,16 @@ export async function salvarMensagens(chave: Chave, valor: unknown): Promise<Est
   return { ok: 'Salvo. Já vale para toda a equipe e para o chat.' }
 }
 
+/** Aviso temporário da IA (texto livre; vazio desliga). */
+export async function salvarAvisoAssistente(texto: string): Promise<EstadoMensagens> {
+  const sessao = await exigirSessaoPagina('admin')
+  const valor = typeof texto === 'string' ? texto.trim().slice(0, 1500) : ''
+  await salvarConfig('aviso_assistente', valor, sessao.nome)
+  await registrarAuditoria('config_salva', sessao, { detalhe: valor ? 'aviso_assistente' : 'aviso_assistente (apagado)' })
+  revalidatePath('/equipe', 'layout')
+  return { ok: valor ? 'Aviso salvo. A IA já usa nas próximas respostas (até 1 min).' : 'Aviso apagado. A IA volta a responder normalmente.' }
+}
+
 export async function restaurarMensagens(chave: Chave): Promise<EstadoMensagens> {
   const sessao = await exigirSessaoPagina('admin')
   await restaurarConfig(chave)

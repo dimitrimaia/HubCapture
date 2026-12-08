@@ -141,9 +141,14 @@ function chaveCache(historico: MensagemChat[], canal: Canal) {
 /** Imagem que acompanha a última mensagem da pessoa (print de erro, tela do app…). */
 export type ImagemAnexa = { mime: string; base64: string }
 
+/** Perguntas sobre dinheiro: com aviso ativo, não usam resposta pronta nem cache (o aviso precisa entrar). */
+const SOBRE_PAGAMENTO = /pag|saque|sacar|sacou|receb|dinheiro|pix|saldo|transfer/i
+
 export async function gerarResposta(historico: MensagemChat[], canal: Canal, imagem?: ImagemAnexa, contexto?: string): Promise<string> {
-  // Com imagem ou contexto extra, sempre pergunta ao Gemini (resposta pronta e cache olham só o texto).
-  if (imagem || contexto) {
+  const aviso = (await obterConfig('aviso_assistente')).trim()
+  const ultima = historico.at(-1)?.content ?? ''
+  // Com imagem, contexto extra ou aviso sobre pagamento, sempre pergunta ao Gemini (resposta pronta e cache olham só o texto).
+  if (imagem || contexto || (aviso && SOBRE_PAGAMENTO.test(ultima))) {
     const resultado = await chamarGemini(historico, canal, imagem, contexto)
     if (!resultado.ok) throw new AssistenteIndisponivel(`Gemini falhou (${resultado.erro})`)
     return resultado.texto
@@ -191,9 +196,19 @@ async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: Im
 
   // ASSISTENTE_API_BASE só existe para testes locais (servidor falso); em produção fica vazio.
   const base = process.env.ASSISTENTE_API_BASE || 'https://generativelanguage.googleapis.com'
-  const [faqs, passos] = await Promise.all([obterConfig('faq'), obterConfig('tutoriais')])
+  const [faqs, passos, avisoBruto] = await Promise.all([obterConfig('faq'), obterConfig('tutoriais'), obterConfig('aviso_assistente')])
+  const aviso = avisoBruto.trim()
   const corpoBase = {
-    systemInstruction: { parts: [{ text: instrucoes(canal, { faqs, passos }) + (contexto ? `\n\n## Situação desta conversa\n${contexto}` : '') }] },
+    systemInstruction: {
+      parts: [
+        {
+          text:
+            instrucoes(canal, { faqs, passos }) +
+            (aviso ? `\n\n## Aviso temporário (vale mais que o conhecimento acima; use quando o assunto for esse)\n${aviso}` : '') +
+            (contexto ? `\n\n## Situação desta conversa\n${contexto}` : ''),
+        },
+      ],
+    },
     contents: historico.map((mensagem, i) => ({
       role: mensagem.role === 'assistant' ? 'model' : 'user',
       // A imagem vai junto da última mensagem da pessoa (o Gemini lê prints e fotos).
