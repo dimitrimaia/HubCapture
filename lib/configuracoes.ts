@@ -23,6 +23,8 @@ import { type TutorialStep, tutorialSteps } from './tutorials'
  * chat não consultar o banco a cada mensagem.
  */
 
+export type Aprendizado = { id: string; pergunta: string; resposta: string; por: string; em: string }
+
 type Chaves = {
   modelos_cadastro: ModeloMensagem[]
   modelos_colab: ModeloMensagem[]
@@ -35,6 +37,8 @@ type Chaves = {
   conteudo_comunidade: ConteudoComunidade
   /** Aviso temporário que a IA usa nas respostas (ex.: pagamentos em manutenção). Vazio = sem aviso. */
   aviso_assistente: string
+  /** Respostas que a equipe aprovou ("Ensinar à IA" / "Corrigir" no Atendimento). */
+  aprendizados: Aprendizado[]
 }
 
 const PADROES: Chaves = {
@@ -47,6 +51,7 @@ const PADROES: Chaves = {
   conteudo_como_funciona: COMO_FUNCIONA_PADRAO,
   conteudo_hubcap: HUBCAP_PADRAO,
   conteudo_comunidade: COMUNIDADE_PADRAO,
+  aprendizados: [],
   aviso_assistente:
     'Pagamentos e saques atrasados ou pendentes: explique que o app da Hub está em manutenção nos pagamentos e que, assim que o saque que está em processamento for liberado, os próximos também serão liberados na sequência. Não informe data nem prazo e não diga que o valor está garantido. Se mesmo depois de normalizar o saque continuar pendente, aí sim a pessoa reporta no bot oficial do Telegram com print.',
 }

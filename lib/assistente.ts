@@ -98,7 +98,8 @@ Regras obrigatórias:
 
 ## Situações comuns (responda assim)
 - Suporte de cabeça / Starter Kit que não chegou (ex.: "pedi há 18 dias e não enviaram"): explique com empatia que os suportes do Starter Kit são enviados por uma empresa terceirizada da Hub; neste mês foram enviados cerca de 300 mil suportes e, pela alta demanda, alguns podem levar até 3 meses para chegar. Este site não tem acesso ao rastreio do pedido. Para quem não quer esperar, existe o Suporte HubCap (boné com suporte para o celular), um produto opcional vendido por nós: ${HUBCAP_URL} . Diga que muita gente prefere ter o próprio suporte para começar a gravar logo, já que cada dia de espera é um dia sem gravar, e que vale avaliar se o investimento faz sentido para ela. Nunca diga que o Starter Kit é pago nem que comprar é obrigatório.
-- Minute (tarefas pagas por hora): hoje as tarefas pagas por hora estão todas no app Minute. Passo a passo para vincular (ou criar de novo, se deu problema):
+- NOVIDADE (gravações de volta no app): a Hub voltou a liberar gravações direto no app Hub Capture (antes ficavam só pelo Minute) e ampliou a compatibilidade com mais modelos de iPhone e Android. Quem recebeu "aparelho incompatível" ou não conseguia gravar: atualize o Hub Capture na loja e teste de novo. As tarefas voltaram, mas são limitadas: vale gravar enquanto estiverem disponíveis. Quem estava gravando pouco por causa do Minute pode aproveitar agora.
+- Minute (tarefas extras): o Minute continua funcionando como segundo app de tarefas. Passo a passo para vincular (ou criar de novo, se deu problema):
   1) no painel do Hub Capture, em "Gravar e ganhar" → "Vincule sua conta do Minute", copie o e-mail e o código de convite pessoal que aparecem ali;
   2) se o Minute já estava instalado e deu erro ("não vinculado", "Entrando…" que volta para "Entrar"), apague o app Minute e instale de novo pelos botões do próprio painel;
   3) entre (ou crie a conta uma única vez) no Minute com o MESMO e-mail do Hub e cole o código de convite pessoal;
@@ -203,7 +204,7 @@ async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: Im
 
   // ASSISTENTE_API_BASE só existe para testes locais (servidor falso); em produção fica vazio.
   const base = process.env.ASSISTENTE_API_BASE || 'https://generativelanguage.googleapis.com'
-  const [faqs, passos, avisoBruto] = await Promise.all([obterConfig('faq'), obterConfig('tutoriais'), obterConfig('aviso_assistente')])
+  const [faqs, passos, avisoBruto, aprendizados] = await Promise.all([obterConfig('faq'), obterConfig('tutoriais'), obterConfig('aviso_assistente'), obterConfig('aprendizados')])
   const aviso = avisoBruto.trim()
   const corpoBase = {
     systemInstruction: {
@@ -211,6 +212,7 @@ async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: Im
         {
           text:
             instrucoes(canal, { faqs, passos }) +
+            blocoAprendizados(aprendizados) +
             (aviso ? `\n\n## Aviso temporário (vale mais que o conhecimento acima; use quando o assunto for esse)\n${aviso}` : '') +
             (contexto ? `\n\n## Situação desta conversa\n${contexto}` : ''),
         },
@@ -294,3 +296,14 @@ async function chamarGemini(historico: MensagemChat[], canal: Canal, imagem?: Im
 /** Contexto para quando a pessoa pediu alguém da equipe e está na fila. */
 export const CONTEXTO_FILA =
   'A pessoa pediu para falar com alguém da equipe e está na fila. Resolva a dúvida agora, você mesmo, com o conhecimento, as situações comuns e o aviso temporário (se houver). Se quiser, feche com no máximo meia frase do tipo "qualquer coisa, a equipe acompanha por aqui". Não fale de fila nem de espera.'
+
+/** Respostas aprovadas pela equipe: exemplos que a IA segue (as mais recentes primeiro, até ~60). */
+function blocoAprendizados(lista: { pergunta: string; resposta: string }[]) {
+  if (!lista.length) return ''
+  const exemplos = lista
+    .slice(-60)
+    .reverse()
+    .map((a) => `P: ${a.pergunta}\nR: ${a.resposta}`)
+    .join('\n\n')
+  return `\n\n## Respostas aprovadas pela equipe (siga o conteúdo e o tom; valem mais que o resto do conhecimento)\n${exemplos}`
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import { AlertTriangle, ArrowLeft, Bot, Check, CheckCheck, Globe, Hand, Headset, Loader2, RotateCcw, Search, SendHorizontal, UserRound } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, Bot, Check, CheckCheck, Globe, GraduationCap, Hand, Headset, Loader2, RotateCcw, Search, SendHorizontal, UserRound } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { WhatsappIcon } from '@/components/landing/whatsapp-icon'
@@ -96,6 +96,48 @@ const STATUS: Record<Item['status'], { rotulo: string; tom: 'neutro' | 'verde' |
   aguardando: { rotulo: 'Na fila', tom: 'vermelho' },
   humano: { rotulo: 'Com a equipe', tom: 'amarelo' },
   resolvida: { rotulo: 'Resolvida', tom: 'verde' },
+}
+
+/**
+ * "Ensinar à IA" (resposta da equipe vira exemplo) e "Corrigir" (resposta ruim do robô → a certa).
+ * A IA passa a seguir essas respostas em conversas parecidas.
+ */
+function Ensinar({ atendimentoId, mensagem }: { atendimentoId: string; mensagem: Mensagem }) {
+  const [estado, setEstado] = useState<'livre' | 'enviando' | 'ok' | 'erro'>('livre')
+  const daEquipe = mensagem.autor === 'atendente' && !mensagem.autorNome?.startsWith('Campanha') && mensagem.autorNome !== 'Assistente'
+  const doRobo = mensagem.autor === 'bot' || (mensagem.autor === 'atendente' && mensagem.autorNome === 'Assistente')
+  if (!daEquipe && !doRobo) return null
+
+  async function enviar() {
+    let correcao: string | undefined
+    if (doRobo) {
+      const texto = window.prompt('Como a IA deveria ter respondido? Ela vai usar esta resposta nas próximas conversas parecidas.', mensagem.texto)
+      if (!texto || texto.trim() === mensagem.texto.trim()) return
+      correcao = texto
+    }
+    setEstado('enviando')
+    const r = await fetch(`/api/equipe/atendimento/${atendimentoId}/ensinar`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mensagemId: mensagem.id, correcao }),
+    }).catch(() => null)
+    setEstado(r?.ok ? 'ok' : 'erro')
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={enviar}
+      disabled={estado === 'enviando' || estado === 'ok'}
+      className={cn(
+        'mt-1 inline-flex items-center gap-1 text-[11px] underline-offset-2 hover:underline disabled:no-underline',
+        daEquipe ? 'text-primary-foreground/80' : 'text-muted-foreground',
+      )}
+    >
+      <GraduationCap className="size-3" aria-hidden="true" />
+      {estado === 'ok' ? 'A IA aprendeu ✓' : estado === 'erro' ? 'Não deu, tente de novo' : estado === 'enviando' ? 'Ensinando…' : daEquipe ? 'Ensinar à IA' : 'Corrigir resposta'}
+    </button>
+  )
 }
 
 function IconeCanal({ canal, className }: { canal: Item['canal']; className?: string }) {
@@ -475,6 +517,7 @@ function Conversa({ id, modelos, atendente, onVoltar }: { id: string; modelos: M
                     <AlertTriangle className="size-3 shrink-0" aria-hidden="true" /> Não entregue: {m.erro}
                   </p>
                 )}
+                <Ensinar atendimentoId={id} mensagem={m} />
               </li>
             ),
           )}

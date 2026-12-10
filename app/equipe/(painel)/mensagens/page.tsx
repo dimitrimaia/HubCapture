@@ -4,11 +4,12 @@ import { EditorMensagens } from './editor-mensagens'
 
 export default async function MensagensPage() {
   await exigirSessaoPagina('admin')
-  const [cadastro, colab, respostas, aviso] = await Promise.all([
+  const [cadastro, colab, respostas, aviso, aprendizados] = await Promise.all([
     obterConfigDetalhada('modelos_cadastro'),
     obterConfigDetalhada('modelos_colab'),
     obterConfigDetalhada('respostas_prontas'),
     obterConfigDetalhada('aviso_assistente'),
+    obterConfigDetalhada('aprendizados'),
   ])
 
   return (
@@ -17,7 +18,7 @@ export default async function MensagensPage() {
       <p className="mt-1 text-sm text-muted-foreground">
         Textos que a equipe envia pelo WhatsApp e respostas automáticas do chat do site. As alterações valem na hora.
       </p>
-      <EditorMensagens cadastro={cadastro} colab={colab} respostas={respostas} aviso={aviso} />
+      <EditorMensagens cadastro={cadastro} colab={colab} respostas={respostas} aviso={aviso} aprendizados={aprendizados.valor} />
     </>
   )
 }
