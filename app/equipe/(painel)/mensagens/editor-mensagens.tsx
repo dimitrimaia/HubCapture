@@ -5,7 +5,8 @@ import { useState, useTransition } from 'react'
 import { MARCADORES, type ModeloMensagem, preencherMensagem } from '@/lib/mensagens'
 import type { RespostaPronta } from '@/lib/respostas-prontas'
 import { cn } from '@/lib/utils'
-import { type EstadoMensagens, restaurarMensagens, salvarAvisoAssistente, salvarMensagens } from './actions'
+import type { Aprendizado } from '@/lib/configuracoes'
+import { apagarAprendizado, type EstadoMensagens, restaurarMensagens, salvarAprendizado, salvarAvisoAssistente, salvarMensagens } from './actions'
 
 type Detalhe<T> = { valor: T; editado: boolean; atualizadoEm: string | null; atualizadoPor: string | null }
 
@@ -274,20 +275,90 @@ function EditorAviso({ detalhe }: { detalhe: Detalhe<string> }) {
   )
 }
 
+function ItemAprendizado({ item }: { item: Aprendizado }) {
+  const [pergunta, setPergunta] = useState(item.pergunta)
+  const [resposta, setResposta] = useState(item.resposta)
+  const [estado, setEstado] = useState<EstadoMensagens>({})
+  const [ocupado, iniciar] = useTransition()
+  const mudou = pergunta !== item.pergunta || resposta !== item.resposta
+  return (
+    <li className="flex flex-col gap-2 py-3">
+      <label className="text-xs text-muted-foreground">
+        Quando perguntarem
+        <textarea className={cn(campo, 'mt-1 min-h-14')} value={pergunta} maxLength={600} onChange={(e) => setPergunta(e.target.value)} />
+      </label>
+      <label className="text-xs text-muted-foreground">
+        A IA responde assim
+        <textarea className={cn(campo, 'mt-1 min-h-20')} value={resposta} maxLength={1500} onChange={(e) => setResposta(e.target.value)} />
+      </label>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span>
+          {item.por} · {new Date(item.em).toLocaleDateString('pt-BR')}
+        </span>
+        {mudou && (
+          <button
+            type="button"
+            disabled={ocupado}
+            onClick={() => iniciar(async () => setEstado(await salvarAprendizado(item.id, pergunta, resposta)))}
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-primary px-3 text-primary-foreground"
+          >
+            <Save className="size-3.5" aria-hidden="true" /> Salvar
+          </button>
+        )}
+        <button
+          type="button"
+          disabled={ocupado}
+          onClick={() => window.confirm('Remover esta resposta? A IA deixa de usar.') && iniciar(async () => setEstado(await apagarAprendizado(item.id)))}
+          className="inline-flex h-8 items-center gap-1 rounded-full border border-border px-3 hover:bg-foreground/5"
+        >
+          <Trash2 className="size-3.5" aria-hidden="true" /> Remover
+        </button>
+        {estado.ok && <span className="text-primary">{estado.ok}</span>}
+        {estado.erro && <span className="text-destructive">{estado.erro}</span>}
+      </div>
+    </li>
+  )
+}
+
+/** O que a IA aprendeu com a equipe (botões "Ensinar à IA" e "Corrigir resposta" no Atendimento). */
+function ListaAprendizados({ lista }: { lista: Aprendizado[] }) {
+  return (
+    <section className="rounded-2xl border border-border bg-card/60 p-4 sm:p-5">
+      <h2 className="text-base font-semibold">O que a IA aprendeu ({lista.length})</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        No Atendimento, use “Ensinar à IA” numa resposta sua ou “Corrigir resposta” numa resposta ruim do robô. A IA passa a responder assim em conversas
+        parecidas. Aqui você ajusta ou remove.
+      </p>
+      {lista.length === 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">Nada ainda.</p>
+      ) : (
+        <ul className="mt-2 divide-y divide-border">
+          {[...lista].reverse().map((item) => (
+            <ItemAprendizado key={item.id} item={item} />
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
 export function EditorMensagens({
   cadastro,
   colab,
   respostas,
   aviso,
+  aprendizados,
 }: {
   cadastro: Detalhe<ModeloMensagem[]>
   colab: Detalhe<ModeloMensagem[]>
   respostas: Detalhe<RespostaPronta[]>
   aviso: Detalhe<string>
+  aprendizados: Aprendizado[]
 }) {
   return (
     <div className="mt-6 flex flex-col gap-6">
       <EditorAviso detalhe={aviso} />
+      <ListaAprendizados lista={aprendizados} />
       <EditorModelos
         chave="modelos_cadastro"
         titulo="Chamadas de Cadastro"

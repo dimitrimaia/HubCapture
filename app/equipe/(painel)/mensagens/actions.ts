@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { registrarAuditoria } from '@/lib/auditoria'
 import { restaurarConfig, salvarConfig } from '@/lib/configuracoes'
+import { editarAprendizado, removerAprendizado } from '@/lib/aprendizados'
 import { exigirSessaoPagina } from '@/lib/equipe'
 import { validarModelos } from '@/lib/mensagens'
 import { validarRespostas } from '@/lib/respostas-prontas'
@@ -35,6 +36,20 @@ export async function salvarAvisoAssistente(texto: string): Promise<EstadoMensag
   await registrarAuditoria('config_salva', sessao, { detalhe: valor ? 'aviso_assistente' : 'aviso_assistente (apagado)' })
   revalidatePath('/equipe', 'layout')
   return { ok: valor ? 'Aviso salvo. A IA já usa nas próximas respostas (até 1 min).' : 'Aviso apagado. A IA volta a responder normalmente.' }
+}
+
+export async function apagarAprendizado(id: string): Promise<EstadoMensagens> {
+  const sessao = await exigirSessaoPagina('admin')
+  const ok = await removerAprendizado(String(id), sessao.nome)
+  revalidatePath('/equipe/mensagens')
+  return ok ? { ok: 'Removido. A IA não usa mais essa resposta.' } : { erro: 'Não encontrado.' }
+}
+
+export async function salvarAprendizado(id: string, pergunta: string, resposta: string): Promise<EstadoMensagens> {
+  const sessao = await exigirSessaoPagina('admin')
+  const ok = await editarAprendizado(String(id), { pergunta: String(pergunta), resposta: String(resposta) }, sessao.nome)
+  revalidatePath('/equipe/mensagens')
+  return ok ? { ok: 'Salvo.' } : { erro: 'Preencha a pergunta e a resposta.' }
 }
 
 export async function restaurarMensagens(chave: Chave): Promise<EstadoMensagens> {
