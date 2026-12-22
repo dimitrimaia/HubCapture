@@ -1,3 +1,4 @@
+import { AvisoIdioma } from './aviso-idioma'
 import { CadastroLembrete } from './cadastro-lembrete'
 import { ChatWidget } from './chat-widget'
 import { ColabProvider } from './colab-dialog'
@@ -19,6 +20,7 @@ export function SiteShell({ children, withModeBar = false }: { children: React.R
         />
         <div className="relative">
           <EdicaoProvider>
+            <AvisoIdioma />
             <SiteHeader />
             <CadastroLembrete />
             <main>{children}</main>
